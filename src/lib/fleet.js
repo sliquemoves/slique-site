@@ -57,9 +57,10 @@ export const CHAUFFEUR_VEHICLES = [
 // `city` id and a distinct `type` so admin schedules never mix markets.
 // `deposit` (optional) renders a required-deposit note above that city's cars.
 export const RENTAL_CITIES = [
+  // Display order of the city toggle: Minnesota sits in the middle.
+  { id: 'phx', label: 'Arizona' },
   { id: 'msp', label: 'Minnesota' },
   { id: 'atl', label: 'Atlanta' },
-  { id: 'phx', label: 'Arizona' },
   // `preview` cities show only on /more, not on the main site.
   { id: 'bos', label: 'Boston', deposit: 999, preview: true },
 ];

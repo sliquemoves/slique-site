@@ -245,25 +245,26 @@ export default function FleetSection({ showCityFilter = false, includePreviewCit
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               transition={{ duration: 0.3 }}
-              className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center justify-items-center px-4 md:px-0"
+              // Same sizing as the daily-rental grid: 1/2/3/4 columns, centered.
+              className="flex flex-wrap justify-center gap-x-6 px-4 md:px-0"
             >
               {vehicles.map((vehicle, index) => (
-                <motion.div
+                <div
                   key={vehicle.name}
-                  className="group mx-auto w-full lg:mx-0 lg:max-w-none lg:w-full border border-white/15 hover:border-white/35 transition-colors duration-300"
+                  className="w-full mb-6 sm:w-[calc(50%_-_12px)] lg:w-[calc(33.333%_-_16px)] xl:w-[calc(25%_-_18px)]"
+                >
+                <motion.div
+                  className="group w-full h-full overflow-hidden flex flex-col border border-white/15 hover:border-white/35 transition-colors duration-300"
                   style={{
-                    maxWidth: '88%',
                     borderRadius: '20px',
                     background: 'rgba(255,255,255,0.02)',
-                    padding: '0 0 28px 0',
-                    overflow: 'hidden',
                   }}
-                  initial={{ opacity: 0, y: 40 }}
+                  initial={{ opacity: 0, y: 30 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
-                  transition={{ duration: 0.8, delay: index * 0.2 }}
+                  transition={{ duration: 0.6, delay: (index % 3) * 0.1 }}
                 >
-                  <div className="relative overflow-hidden mb-8">
+                  <div className="relative overflow-hidden">
                     <div className="aspect-[16/10] overflow-hidden">
                       <img
                         src={vehicle.image}
@@ -274,10 +275,10 @@ export default function FleetSection({ showCityFilter = false, includePreviewCit
                     <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent" />
                   </div>
 
-                  <div className="space-y-4 text-center px-6">
+                  <div className="p-6 flex flex-col flex-1 gap-4 text-center">
                     <div>
-                      <p className="text-gray-500 text-xs tracking-[0.2em] uppercase mb-2">{vehicle.subtitle}</p>
-                      <h3 className="text-sm md:text-base text-gray-200 tracking-[0.4em] uppercase font-medium">{vehicle.name}</h3>
+                      <p className="text-gray-500 text-[10px] tracking-[0.2em] uppercase mb-2">{vehicle.subtitle}</p>
+                      <h3 className="text-sm text-gray-200 tracking-[0.3em] uppercase font-medium">{vehicle.name}</h3>
                     </div>
 
                     <div className="flex text-sm justify-center">
@@ -287,11 +288,11 @@ export default function FleetSection({ showCityFilter = false, includePreviewCit
                       </div>
                     </div>
 
-                    <div className="flex flex-wrap gap-3 pt-4 justify-center">
+                    <div className="flex flex-wrap gap-2 justify-center">
                       {vehicle.features.map((feature) => (
                         <span
                           key={feature}
-                          className="text-xs text-gray-500 border border-white/10 px-3 py-1.5 tracking-wide"
+                          className="text-[10px] text-gray-500 border border-white/10 px-2.5 py-1 tracking-wide"
                         >
                           {feature}
                         </span>
@@ -300,12 +301,13 @@ export default function FleetSection({ showCityFilter = false, includePreviewCit
 
                     <Button
                       onClick={() => setActiveVehicle(vehicle)}
-                      className="w-full mt-6 bg-white text-black hover:bg-gray-100 tracking-[0.15em] uppercase text-xs py-6 rounded-full"
+                      className="w-full mt-auto bg-white text-black hover:bg-gray-100 tracking-[0.15em] uppercase text-xs py-5 rounded-full"
                     >
                       Reserve
                     </Button>
                   </div>
                 </motion.div>
+                </div>
               ))}
             </motion.div>
           ) : (
