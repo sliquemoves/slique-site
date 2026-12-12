@@ -70,27 +70,6 @@ export const DAILY_RENTALS = [
   // brand on line 1, model on line 2. Cards without it show the name on one
   // line plus a blank second line so every card title occupies equal height.
   {
-    name: "Mercedes-AMG GLS 63",
-    nameLines: ["Mercedes-AMG", "GLS 63"],
-    tagline: "Performance SUV",
-    image: "/slique_gls.png",
-    hp: 603, zeroToSixty: "4.1s", topSpeed: "174", drive: "AWD",
-    rate: 399,
-    type: "amg_gls63",
-    body: "suv", brand: "mercedes",
-    inquiryOnly: true,
-  },
-  {
-    name: "Corvette C8 Z06",
-    tagline: "Track-Bred Supercar",
-    image: "/slique_z06.png",
-    hp: 670, zeroToSixty: "2.6s", topSpeed: "195", drive: "RWD",
-    rate: 699,
-    type: "corvette_c8_z06",
-    body: "coupe", brand: "corvette",
-    inquiryOnly: true,
-  },
-  {
     name: "Mercedes-AMG C43",
     nameLines: ["Mercedes-AMG", "C43"],
     tagline: "Sport Sedan",
@@ -117,17 +96,6 @@ export const DAILY_RENTALS = [
     rate: 149,
     type: "tesla_model_y",
     body: "suv", brand: "tesla",
-  },
-  {
-    name: "Mercedes-AMG CLE 53",
-    nameLines: ["Mercedes-AMG", "CLE 53"],
-    tagline: "Sport Coupe",
-    image: "/slique_cle.png",
-    hp: 443, zeroToSixty: "4.2s", topSpeed: "155", drive: "AWD",
-    rate: 499,
-    type: "amg_cle53",
-    body: "coupe", brand: "mercedes",
-    inquiryOnly: true,
   },
   {
     name: "Mercedes-Benz G-Wagon",
