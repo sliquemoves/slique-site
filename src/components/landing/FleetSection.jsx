@@ -75,14 +75,14 @@ function FleetToggle({ value, onChange }) {
 // echoing the main toggle's idiom at a smaller size. Chauffeur service only
 // exists in Minnesota, so the Chauffeur/Rentals toggle renders below this
 // only when Minnesota is selected — other cities go straight to rentals.
-function CityToggle({ value, onChange }) {
+function CityToggle({ value, onChange, cities }) {
   return (
     <div className="flex justify-center mb-6 md:mb-8">
       <div
         className="relative inline-flex p-1"
         style={{ border: '1px solid rgba(255,255,255,0.18)', borderRadius: 9999 }}
       >
-        {RENTAL_CITIES.map(cityOpt => {
+        {cities.map(cityOpt => {
           const active = value === cityOpt.id;
           return (
             <button
@@ -180,7 +180,10 @@ function RentalCard({ rental, index, onRequest }) {
 // main site) hides the city toggle and shows only Minneapolis cars; true (the
 // /atl preview page) adds the Minneapolis/Atlanta toggle. To launch the
 // expansion site-wide, pass showCityFilter on the main Home page.
-export default function FleetSection({ showCityFilter = false }) {
+// `includePreviewCities` adds cities flagged `preview` (e.g. Boston) — only
+// the /more page passes it.
+export default function FleetSection({ showCityFilter = false, includePreviewCities = false }) {
+  const cities = RENTAL_CITIES.filter(c => includePreviewCities || !c.preview);
   const [tab, setTab] = useState('chauffeur');
   const [activeRental, setActiveRental] = useState(null);
   const [activeVehicle, setActiveVehicle] = useState(null);
@@ -199,7 +202,7 @@ export default function FleetSection({ showCityFilter = false }) {
   const chauffeurAvailable = !showCityFilter || city === 'msp';
   const effectiveTab = chauffeurAvailable ? tab : 'rentals';
   // City metadata — e.g. Boston carries a required-deposit note.
-  const activeCity = RENTAL_CITIES.find(c => c.id === city);
+  const activeCity = cities.find(c => c.id === city);
 
   // City first (no `city` field = Minnesota), then the category filter.
   const cityRentals = rentals.filter(r => (r.city ?? 'msp') === city);
@@ -230,7 +233,7 @@ export default function FleetSection({ showCityFilter = false }) {
         </motion.div>
 
         {showCityFilter && (
-          <CityToggle value={city} onChange={c => { setCity(c); setFilter(null); }} />
+          <CityToggle cities={cities} value={city} onChange={c => { setCity(c); setFilter(null); }} />
         )}
         {chauffeurAvailable && <FleetToggle value={tab} onChange={setTab} />}
 
@@ -370,14 +373,20 @@ export default function FleetSection({ showCityFilter = false }) {
                 </p>
               ) : (
                 // Flex + justify-center: 2/3/4 columns; partial last rows auto-center.
-                <div className="flex flex-wrap justify-center gap-6 px-4 md:px-0">
+                // Row spacing comes from each card's mb-6 (not row-gap) so a
+                // zero-height row break adds no extra space.
+                <div className="flex flex-wrap justify-center gap-x-6 px-4 md:px-0">
                   {visibleRentals.map((rental, index) => (
-                    <div
-                      key={rental.type}
-                      className="w-full sm:w-[calc(50%_-_12px)] lg:w-[calc(33.333%_-_16px)] xl:w-[calc(25%_-_18px)]"
-                    >
-                      <RentalCard rental={rental} index={index} onRequest={setActiveRental} />
-                    </div>
+                    <React.Fragment key={rental.type}>
+                      {/* rowBreakBefore pushes a card to a new row on wide
+                          screens — only in the default (unfiltered, unsorted) order. */}
+                      {rental.rowBreakBefore && !filter && !sort && (
+                        <div className="hidden lg:block basis-full h-0" aria-hidden="true" />
+                      )}
+                      <div className="w-full mb-6 sm:w-[calc(50%_-_12px)] lg:w-[calc(33.333%_-_16px)] xl:w-[calc(25%_-_18px)]">
+                        <RentalCard rental={rental} index={index} onRequest={setActiveRental} />
+                      </div>
+                    </React.Fragment>
                   ))}
                 </div>
               )}

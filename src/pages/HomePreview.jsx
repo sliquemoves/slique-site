@@ -12,7 +12,7 @@ export default function HomePreview() {
   return (
     <main className="bg-black">
       <HeroSection />
-      <FleetSection showCityFilter />
+      <FleetSection showCityFilter includePreviewCities />
       <FeaturesSection />
       <FooterSection />
     </main>

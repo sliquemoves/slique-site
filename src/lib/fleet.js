@@ -60,7 +60,8 @@ export const RENTAL_CITIES = [
   { id: 'msp', label: 'Minnesota' },
   { id: 'atl', label: 'Atlanta' },
   { id: 'phx', label: 'Arizona' },
-  { id: 'bos', label: 'Boston', deposit: 999 },
+  // `preview` cities show only on /more, not on the main site.
+  { id: 'bos', label: 'Boston', deposit: 999, preview: true },
 ];
 
 // ── Daily rentals (the new self-drive performance line) ──────────────────────
@@ -107,6 +108,8 @@ export const DAILY_RENTALS = [
     type: "g_wagon",
     body: "suv", brand: "mercedes",
     inquiryOnly: true,
+    // Starts a new row on wide screens so it sits beside the Corvette.
+    rowBreakBefore: true,
   },
   {
     name: "Corvette C8",
@@ -146,13 +149,13 @@ export const DAILY_RENTALS = [
 
   // ── Phoenix ────────────────────────────────────────────────────────────────
   {
-    name: "Tesla Model Y",
+    name: "Tesla Model 3",
     tagline: "Electric",
     image: "/slique_newtesla.png",
-    hp: 456, zeroToSixty: "3.5s", topSpeed: "155", drive: "AWD · EV",
+    hp: 394, zeroToSixty: "4.2s", topSpeed: "125", drive: "AWD · EV",
     rate: 149,
-    type: "tesla_model_y_phx",
-    body: "suv", brand: "tesla",
+    type: "tesla_model_3_phx",
+    body: "sedan", brand: "tesla",
     inquiryOnly: true,
     city: "phx",
   },

@@ -8,7 +8,7 @@ export default function Home() {
   return (
     <main className="bg-black">
       <HeroSection />
-      <FleetSection />
+      <FleetSection showCityFilter />
       <FeaturesSection />
       <FooterSection />
     </main>
