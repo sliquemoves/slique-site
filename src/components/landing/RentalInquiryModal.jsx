@@ -148,8 +148,19 @@ export default function RentalInquiryModal({ car, onClose }) {
         .select('pickup_date, return_date, special_requests, status')
         .eq('vehicle_type', car.type)
         .neq('status', 'cancelled');
-      if (cancelled || error || !data) return;
+      if (cancelled) return;
       const set = new Set();
+      // Manual block from fleet.js (`blockedThrough`): today → that date, inclusive.
+      if (car.blockedThrough) {
+        const d = new Date();
+        d.setHours(0, 0, 0, 0);
+        const end = new Date(car.blockedThrough + 'T00:00:00');
+        for (let i = 0; i < 366 && d <= end; i++) {
+          set.add(ymd(d));
+          d.setDate(d.getDate() + 1);
+        }
+      }
+      if (error || !data) { setBlockedDates(set); return; }
       for (const b of data) {
         if (!b.pickup_date) continue;
         const endStr = b.return_date || returnFromNotes(b.special_requests) || b.pickup_date;

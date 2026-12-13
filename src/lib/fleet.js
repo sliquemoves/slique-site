@@ -158,6 +158,8 @@ export const DAILY_RENTALS = [
     type: "tesla_model_3_phx",
     body: "sedan", brand: "tesla",
     inquiryOnly: true,
+    // Unavailable from today through this date (inclusive) — remove to reopen.
+    blockedThrough: "2027-02-13",
     city: "phx",
   },
 
