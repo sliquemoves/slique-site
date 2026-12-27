@@ -58,11 +58,10 @@ export const CHAUFFEUR_VEHICLES = [
 // `deposit` (optional) renders a required-deposit note above that city's cars.
 export const RENTAL_CITIES = [
   // Display order of the city toggle: Minnesota sits in the middle.
+  // Add `preview: true` to show a city only on /more, not on the main site.
   { id: 'phx', label: 'Arizona' },
   { id: 'msp', label: 'Minnesota' },
-  { id: 'atl', label: 'Atlanta' },
-  // `preview` cities show only on /more, not on the main site.
-  { id: 'bos', label: 'Boston', deposit: 999, preview: true },
+  { id: 'tx',  label: 'Texas' },
 ];
 
 // ── Daily rentals (the new self-drive performance line) ──────────────────────
@@ -123,32 +122,18 @@ export const DAILY_RENTALS = [
     inquiryOnly: true,
   },
 
-  // ── Atlanta ────────────────────────────────────────────────────────────────
+  // ── Arizona ────────────────────────────────────────────────────────────────
   {
-    name: "Mercedes-Maybach GLS 600",
-    nameLines: ["Mercedes-Maybach", "GLS 600"],
-    tagline: "Ultra-Luxury SUV",
-    image: "/slique_gls600.png",
-    hp: 550, zeroToSixty: "4.8s", topSpeed: "155", drive: "AWD",
-    rate: 1499,
-    type: "maybach_gls600_atl",
-    body: "suv", brand: "mercedes",
+    name: "Cadillac Escalade",
+    tagline: "Full-Size Luxury SUV",
+    image: "https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/695c5a13600f408b85ae7545/3a79fb852_sliqueescalade.png",
+    hp: 420, zeroToSixty: "5.8s", topSpeed: "112", drive: "AWD",
+    rate: 299,
+    type: "cadillac_escalade_phx",
+    body: "suv", brand: "cadillac",
     inquiryOnly: true,
-    city: "atl",
+    city: "phx",
   },
-  {
-    name: "Corvette C8 Z06",
-    tagline: "Track-Bred Supercar",
-    image: "/slique_z06.png",
-    hp: 670, zeroToSixty: "2.6s", topSpeed: "195", drive: "RWD",
-    rate: 699,
-    type: "corvette_c8_z06_atl",
-    body: "coupe", brand: "corvette",
-    inquiryOnly: true,
-    city: "atl",
-  },
-
-  // ── Phoenix ────────────────────────────────────────────────────────────────
   {
     name: "Tesla Model 3",
     tagline: "Electric",
@@ -162,52 +147,77 @@ export const DAILY_RENTALS = [
     blockedThrough: "2027-02-13",
     city: "phx",
   },
+  {
+    name: "Corvette C8",
+    tagline: "Mid-Engine Supercar",
+    image: "/slique_corvette.png",
+    hp: 495, zeroToSixty: "2.9s", topSpeed: "194", drive: "RWD",
+    rate: 399,
+    type: "corvette_c8_phx",
+    body: "coupe", brand: "corvette",
+    inquiryOnly: true,
+    city: "phx",
+  },
+  {
+    name: "Mercedes S-550",
+    nameLines: ["Mercedes-Benz", "S-550"],
+    tagline: "Flagship Luxury Sedan",
+    // Photo pending: the card shows a dark placeholder until this file exists.
+    image: "/slique_s550.png",
+    hp: 449, zeroToSixty: "4.8s", topSpeed: "130", drive: "RWD",
+    rate: 399,
+    type: "mercedes_s550_phx",
+    body: "sedan", brand: "mercedes",
+    inquiryOnly: true,
+    city: "phx",
+  },
 
-  // ── Boston ─────────────────────────────────────────────────────────────────
+  // ── Texas ──────────────────────────────────────────────────────────────────
   {
     name: "Cadillac Escalade",
     tagline: "Full-Size Luxury SUV",
     image: "https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/695c5a13600f408b85ae7545/3a79fb852_sliqueescalade.png",
     hp: 420, zeroToSixty: "5.8s", topSpeed: "112", drive: "AWD",
-    rate: 349,
-    type: "cadillac_escalade_bos",
+    rate: 299,
+    type: "cadillac_escalade_tx",
     body: "suv", brand: "cadillac",
     inquiryOnly: true,
-    city: "bos",
+    city: "tx",
+  },
+  {
+    name: "Tesla Model 3",
+    tagline: "Electric",
+    image: "/slique_newtesla.png",
+    hp: 394, zeroToSixty: "4.2s", topSpeed: "125", drive: "AWD · EV",
+    rate: 149,
+    type: "tesla_model_3_tx",
+    body: "sedan", brand: "tesla",
+    inquiryOnly: true,
+    city: "tx",
   },
   {
     name: "Corvette C8",
     tagline: "Mid-Engine Supercar",
     image: "/slique_corvette.png",
     hp: 495, zeroToSixty: "2.9s", topSpeed: "194", drive: "RWD",
-    rate: 529,
-    type: "corvette_c8_bos",
+    rate: 399,
+    type: "corvette_c8_tx",
     body: "coupe", brand: "corvette",
     inquiryOnly: true,
-    city: "bos",
+    city: "tx",
   },
   {
-    name: "Porsche 911",
-    tagline: "Sports Car Icon",
-    image: "/slique_porsche.png",
-    hp: 379, zeroToSixty: "4.0s", topSpeed: "182", drive: "RWD",
-    rate: 499,
-    type: "porsche_911_bos",
-    body: "coupe", brand: "porsche",
+    name: "Mercedes S-550",
+    nameLines: ["Mercedes-Benz", "S-550"],
+    tagline: "Flagship Luxury Sedan",
+    // Photo pending: the card shows a dark placeholder until this file exists.
+    image: "/slique_s550.png",
+    hp: 449, zeroToSixty: "4.8s", topSpeed: "130", drive: "RWD",
+    rate: 399,
+    type: "mercedes_s550_tx",
+    body: "sedan", brand: "mercedes",
     inquiryOnly: true,
-    city: "bos",
-  },
-  {
-    name: "Mercedes G-Wagon Brabus",
-    nameLines: ["Mercedes-Benz", "G-Wagon Brabus"],
-    tagline: "Tuned Luxury SUV",
-    image: "/slique_wagon.png",
-    hp: 788, zeroToSixty: "3.9s", topSpeed: "149", drive: "AWD",
-    rate: 799,
-    type: "g_wagon_brabus_bos",
-    body: "suv", brand: "mercedes",
-    inquiryOnly: true,
-    city: "bos",
+    city: "tx",
   },
 ];
 
@@ -220,7 +230,7 @@ export const ALL_VEHICLES = [
     type: v.type,
     name: v.name,
     // Tag non-Minneapolis cars so admin schedules distinguish the markets
-    // (the ATL Z06 would otherwise be indistinguishable from the MSP one).
+    // (the Texas Corvette would otherwise be indistinguishable from the MSP one).
     shortName: v.city ? `${v.name} (${v.city.toUpperCase()})` : v.name,
     image: v.image,
     rate: v.rate,

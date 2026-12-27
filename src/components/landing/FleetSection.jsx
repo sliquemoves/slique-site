@@ -320,7 +320,7 @@ export default function FleetSection({ showCityFilter = false, includePreviewCit
             >
               {/* Minimal filters (one line) + price sort — click an active one to
                   clear it. Only rendered for the Minnesota fleet (chauffeurAvailable
-                  is also "Minnesota selected or main site"): Atlanta and Arizona
+                  is also "Minnesota selected or main site"): Arizona and Texas
                   stock so few cars that category filters would be redundant. The
                   negative top margin tucks the filters under the Chauffeur/Rentals
                   toggle's bottom margin. */}
