@@ -19,7 +19,7 @@ function CarImage({ src, alt }) {
       className="w-full h-full"
       style={{ background: 'linear-gradient(135deg, #1a1a1a 0%, #0a0a0a 60%, #000 100%)' }}
     >
-      {!failed && (
+      {src && !failed && (
         <img
           src={src}
           alt={alt}
@@ -318,14 +318,13 @@ export default function FleetSection({ showCityFilter = false, includePreviewCit
               exit={{ opacity: 0 }}
               transition={{ duration: 0.3 }}
             >
-              {/* Minimal filters (one line) + price sort — click an active one to
-                  clear it. Only rendered for the Minnesota fleet (chauffeurAvailable
-                  is also "Minnesota selected or main site"): Arizona and Texas
-                  stock so few cars that category filters would be redundant. The
-                  negative top margin tucks the filters under the Chauffeur/Rentals
+              {/* Price sort for every city; category filters only for Minnesota
+                  (chauffeurAvailable), since Arizona and Texas stock too few cars
+                  for them. Click an active one to clear it. In Minnesota the
+                  negative top margin tucks this under the Chauffeur/Rentals
                   toggle's bottom margin. */}
-              {chauffeurAvailable && (
-              <div className="-mt-6 md:-mt-8 mb-8 md:mb-10 flex flex-col items-center gap-3">
+              <div className={`${chauffeurAvailable ? '-mt-6 md:-mt-8 ' : ''}mb-8 md:mb-10 flex flex-col items-center gap-3`}>
+                {chauffeurAvailable && (
                 <div className="flex items-center justify-center gap-x-5 gap-y-2 flex-wrap">
                   {FILTERS.map(opt => {
                     const active = filter === opt;
@@ -341,6 +340,7 @@ export default function FleetSection({ showCityFilter = false, includePreviewCit
                     );
                   })}
                 </div>
+                )}
                 {!filter && (
                   <div className="flex items-center justify-center gap-x-5">
                     {SORTS.map(s => {
@@ -359,7 +359,6 @@ export default function FleetSection({ showCityFilter = false, includePreviewCit
                   </div>
                 )}
               </div>
-              )}
 
               {/* Minimal deposit note (e.g. Boston) — sits between the city
                   toggle and the cards, in the site's micro-label voice. */}
