@@ -218,7 +218,7 @@ export default function FleetSection({ showCityFilter = false, includePreviewCit
     : filtered;
 
   return (
-    <section id="fleet" ref={sectionRef} className="bg-black pt-0 pb-8 px-0 md:px-6">
+    <section id="fleet" ref={sectionRef} className="bg-black pt-0 pb-8 px-0 md:px-6 scroll-mt-20">
       <motion.div style={{ opacity: fleetOpacity }} className="max-w-7xl mx-auto">
         <motion.div
           className="text-center mb-8 md:mb-10"

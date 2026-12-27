@@ -227,15 +227,18 @@ export default function HeroSection() {
           </motion.div>
         </div>
 
-        {/* Desktop scroll indicator — tappable, scrolls to the fleet */}
-        <motion.div className="hidden md:block absolute bottom-10 left-1/2 -translate-x-1/2 cursor-pointer"
+        {/* Desktop scroll indicator — click to scroll to the fleet. z-20 keeps it
+            above the full-height title layer (z-10), which otherwise covers it
+            and swallows the click. */}
+        <motion.button type="button"
+          className="hidden md:block absolute z-20 bottom-10 left-1/2 -translate-x-1/2 cursor-pointer"
           onClick={() => scrollTo('fleet')}
-          role="button" aria-label="View the fleet"
+          aria-label="View the fleet"
           initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.5 }}>
           <motion.div animate={{ y: [0,10,0] }} transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}>
             <ChevronDown className="w-8 h-8 text-white/70" />
           </motion.div>
-        </motion.div>
+        </motion.button>
       </section>
 
     </div>
