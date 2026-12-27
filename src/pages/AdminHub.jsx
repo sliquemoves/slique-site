@@ -226,7 +226,7 @@ function NewBookingModal({ open, prefill, onClose, onCreated }) {
                   <SelectTrigger style={selectStyle}><SelectValue placeholder="Select vehicle" /></SelectTrigger>
                   <SelectContent>
                     {DAILY_RENTALS.map((v) => (
-                      <SelectItem key={v.type} value={v.type}>{v.name} · ${v.rate}/day</SelectItem>
+                      <SelectItem key={v.type} value={v.type}>{vehicleLabel(v.type)} · ${v.rate}/day</SelectItem>
                     ))}
                     {CHAUFFEUR_VEHICLES.map((v) => (
                       <SelectItem key={v.type} value={v.type}>{v.name.replace(/\s*-\s*Black$/i, '')} · Chauffeur</SelectItem>
