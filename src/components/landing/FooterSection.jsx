@@ -39,10 +39,10 @@ function PolicyModal({ title, onClose, children }) {
 // ── Footer ─────────────────────────────────────────────────────────────────
 // Props let any page override the brand-description sentence and the contact
 // location tag (e.g. /programs uses Phoenix, AZ and a national area string).
-// Default values preserve the Twin Cities chauffeur footer used everywhere else.
+// Default values are the national footer used everywhere else.
 export default function FooterSection({
-  areaDescription = 'Premium chauffeur services in the Minneapolis–St. Paul metropolitan area. Where every journey becomes an experience.',
-  locationLabel = 'Minneapolis–St. Paul, MN',
+  areaDescription = 'Premium chauffeur services in the United States. Where every journey becomes an experience.',
+  locationLabel = 'United States',
 } = {}) {
   const [modal, setModal] = useState(null); // 'privacy' | 'terms' | null
 
