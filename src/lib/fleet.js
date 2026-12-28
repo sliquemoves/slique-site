@@ -52,11 +52,11 @@ export const RENTAL_CITIES = [
   // Add `preview: true` to show a city only on /more, not on the main site.
   // `outline` is the state's border as an SVG path on a 24×24 grid (simplified
   // from US Census shapes); a city without one shows a map pin instead.
-  { id: 'phx', label: 'Arizona',
+  { id: 'phx', label: 'Arizona', abbr: 'AZ',
     outline: 'M5.8 2L20.4 2L20.4 22L14.5 22L3.6 18L4.6 16.8L3.8 15.2L4.4 13L5.6 11.8L4.1 9.7L3.8 5.3L5.5 5.6Z' },
-  { id: 'msp', label: 'Minnesota',
+  { id: 'msp', label: 'Minnesota', abbr: 'MN',
     outline: 'M3 3.4L7.8 3.4L8.3 2.1L8.9 4.2L11 5.1L12.9 4.7L16.2 6.8L17.8 6L21.1 6.9L14.5 11.5L14.5 13.5L13.2 14.7L13.3 18L16.5 20.4L17 22L4.8 22Z' },
-  { id: 'tx',  label: 'Texas',
+  { id: 'tx',  label: 'Texas', abbr: 'TX',
     outline: 'M16.3 21.5L13.5 20.6L10 14.8L8.5 14.6L6.9 16L2 11L7.5 10.8L7.5 2.5L12.1 2.5L12.1 6.1L13.4 6.8L21.2 8L21.5 14.9L16.4 18.2Z' },
 ];
 
@@ -223,16 +223,20 @@ export const DAILY_RENTALS = [
 // Every vehicle, tagged with its category and a short display name, in the
 // order the admin schedule should list them: daily rentals first (the focus of
 // the command center), chauffeur fleet after.
+const cityAbbr = (id) => RENTAL_CITIES.find(c => c.id === id)?.abbr ?? id.toUpperCase();
+
 export const ALL_VEHICLES = [
   ...DAILY_RENTALS.map(v => ({
     type: v.type,
     name: v.name,
     // Tag non-Minneapolis cars so admin schedules distinguish the markets
     // (the Texas Corvette would otherwise be indistinguishable from the MSP one).
-    shortName: v.city ? `${v.name} (${v.city.toUpperCase()})` : v.name,
+    shortName: v.city ? `${v.name} (${cityAbbr(v.city)})` : v.name,
     image: v.image,
     rate: v.rate,
     category: 'rental',
+    city: v.city ?? 'msp',
+    blockedThrough: v.blockedThrough ?? null,
   })),
   ...CHAUFFEUR_VEHICLES.map(v => ({
     type: v.type,
@@ -242,8 +246,34 @@ export const ALL_VEHICLES = [
     image: v.image,
     rate: null,
     category: 'chauffeur',
+    city: 'msp', // chauffeur service is Minnesota-only
+    blockedThrough: null,
   })),
 ];
+
+// The fleet grouped by state, in the same order as the public city toggle.
+export const FLEET_BY_CITY = RENTAL_CITIES.map(c => ({
+  ...c,
+  vehicles: ALL_VEHICLES.filter(v => v.city === c.id),
+}));
+
+// Names for cars no longer on the site, so their old bookings stay readable.
+const RETIRED_LABELS = {
+  mercedes_limo: 'Mercedes Limousine',
+  amg_gls63: 'Mercedes-AMG GLS 63',
+  amg_cle53: 'Mercedes-AMG CLE 53',
+  corvette_c8_z06: 'Corvette C8 Z06',
+  porsche_718s: 'Porsche 718 S',
+  tesla_model_y_phx: 'Tesla Model Y (AZ)',
+  maybach_gls600_atl: 'Mercedes-Maybach GLS 600 (Atlanta)',
+  corvette_c8_z06_atl: 'Corvette C8 Z06 (Atlanta)',
+  cadillac_escalade_bos: 'Cadillac Escalade (Boston)',
+  corvette_c8_bos: 'Corvette C8 (Boston)',
+  porsche_911_bos: 'Porsche 911 (Boston)',
+  g_wagon_brabus_bos: 'Mercedes G-Wagon Brabus (Boston)',
+  luxury_sedan: 'Luxury Sedan',
+  luxury_suv: 'Luxury SUV',
+};
 
 // type → vehicle meta, for O(1) lookups in the admin + booking flows.
 export const VEHICLE_BY_TYPE = ALL_VEHICLES.reduce((acc, v) => {
@@ -253,7 +283,7 @@ export const VEHICLE_BY_TYPE = ALL_VEHICLES.reduce((acc, v) => {
 
 // Human label for a vehicle_type string, with a graceful fallback.
 export function vehicleLabel(type) {
-  return VEHICLE_BY_TYPE[type]?.shortName || VEHICLE_BY_TYPE[type]?.name || type || '—';
+  return VEHICLE_BY_TYPE[type]?.shortName || RETIRED_LABELS[type] || type || '—';
 }
 
 // Daily rate for a vehicle_type (null for chauffeur vehicles / unknowns).

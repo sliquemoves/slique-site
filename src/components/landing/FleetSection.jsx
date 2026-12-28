@@ -1,7 +1,8 @@
 import React, { useState, useRef } from 'react';
 import { motion, AnimatePresence, useScroll, useTransform } from 'framer-motion';
-import { Users, Gauge, Cog, MapPin } from 'lucide-react';
+import { Users, Gauge, Cog } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import CityIcon from '@/components/CityIcon';
 import RentalInquiryModal from './RentalInquiryModal';
 import ChauffeurBookingModal from './ChauffeurBookingModal';
 import { CHAUFFEUR_VEHICLES as vehicles, DAILY_RENTALS as rentals, RENTAL_CITIES } from '@/lib/fleet';
@@ -67,26 +68,6 @@ function FleetToggle({ value, onChange }) {
         })}
       </div>
     </div>
-  );
-}
-
-// State outline drawn like the lucide icons (24×24 grid, 2px rounded stroke,
-// inherits the button's color). Falls back to a pin if there's no outline.
-function CityIcon({ outline }) {
-  if (!outline) return <MapPin className="w-3 h-3" />;
-  return (
-    <svg
-      className="w-3 h-3 shrink-0"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <path d={outline} />
-    </svg>
   );
 }
 
