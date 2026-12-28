@@ -59,9 +59,14 @@ export const CHAUFFEUR_VEHICLES = [
 export const RENTAL_CITIES = [
   // Display order of the city toggle: Minnesota sits in the middle.
   // Add `preview: true` to show a city only on /more, not on the main site.
-  { id: 'phx', label: 'Arizona' },
-  { id: 'msp', label: 'Minnesota' },
-  { id: 'tx',  label: 'Texas' },
+  // `outline` is the state's border as an SVG path on a 24×24 grid (simplified
+  // from US Census shapes); a city without one shows a map pin instead.
+  { id: 'phx', label: 'Arizona',
+    outline: 'M5.8 2L20.4 2L20.4 22L14.5 22L3.6 18L4.6 16.8L3.8 15.2L4.4 13L5.6 11.8L4.1 9.7L3.8 5.3L5.5 5.6Z' },
+  { id: 'msp', label: 'Minnesota',
+    outline: 'M3 3.4L7.8 3.4L8.3 2.1L8.9 4.2L11 5.1L12.9 4.7L16.2 6.8L17.8 6L21.1 6.9L14.5 11.5L14.5 13.5L13.2 14.7L13.3 18L16.5 20.4L17 22L4.8 22Z' },
+  { id: 'tx',  label: 'Texas',
+    outline: 'M16.3 21.5L13.5 20.6L10 14.8L8.5 14.6L6.9 16L2 11L7.5 10.8L7.5 2.5L12.1 2.5L12.1 6.1L13.4 6.8L21.2 8L21.5 14.9L16.4 18.2Z' },
 ];
 
 // ── Daily rentals (the new self-drive performance line) ──────────────────────

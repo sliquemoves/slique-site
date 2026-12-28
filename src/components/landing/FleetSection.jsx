@@ -70,9 +70,29 @@ function FleetToggle({ value, onChange }) {
   );
 }
 
+// State outline drawn like the lucide icons (24×24 grid, 2px rounded stroke,
+// inherits the button's color). Falls back to a pin if there's no outline.
+function CityIcon({ outline }) {
+  if (!outline) return <MapPin className="w-3 h-3" />;
+  return (
+    <svg
+      className="w-3 h-3 shrink-0"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d={outline} />
+    </svg>
+  );
+}
+
 // ── City toggle ──────────────────────────────────────────────────────────────
-// Leads the fleet section: the larger of the two pill toggles, with a pin on
-// each city. Padding and tracking tighten on phones so all cities fit. Chauffeur service only
+// Leads the fleet section: the larger of the two pill toggles, with a state
+// outline on each. Padding and tracking tighten on phones so all cities fit. Chauffeur service only
 // exists in Minnesota, so the Chauffeur/Rentals toggle renders below this
 // only when Minnesota is selected — other cities go straight to rentals.
 function CityToggle({ value, onChange, cities }) {
@@ -100,7 +120,7 @@ function CityToggle({ value, onChange, cities }) {
                   transition={{ type: 'spring', stiffness: 380, damping: 32 }}
                 />
               )}
-              <MapPin className="w-3 h-3" />
+              <CityIcon outline={cityOpt.outline} />
               {cityOpt.label}
             </button>
           );
