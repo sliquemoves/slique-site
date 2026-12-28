@@ -50,7 +50,7 @@ function FleetToggle({ value, onChange }) {
               key={tab.id}
               type="button"
               onClick={() => onChange(tab.id)}
-              className="relative px-6 md:px-8 py-3 text-[11px] tracking-[0.2em] uppercase font-medium transition-colors duration-300"
+              className="relative px-4 py-2 text-[10px] tracking-[0.2em] uppercase font-medium transition-colors duration-300"
               style={{ borderRadius: 9999, color: active ? '#000' : 'rgba(255,255,255,0.6)', zIndex: 1 }}
             >
               {active && (
@@ -71,8 +71,8 @@ function FleetToggle({ value, onChange }) {
 }
 
 // ── City toggle ──────────────────────────────────────────────────────────────
-// Sits above the Chauffeur/Rentals toggle: a small pill row with a pin,
-// echoing the main toggle's idiom at a smaller size. Chauffeur service only
+// Leads the fleet section: the larger of the two pill toggles, with a pin on
+// each city. Padding and tracking tighten on phones so all cities fit. Chauffeur service only
 // exists in Minnesota, so the Chauffeur/Rentals toggle renders below this
 // only when Minnesota is selected — other cities go straight to rentals.
 function CityToggle({ value, onChange, cities }) {
@@ -89,7 +89,7 @@ function CityToggle({ value, onChange, cities }) {
               key={cityOpt.id}
               type="button"
               onClick={() => onChange(cityOpt.id)}
-              className="relative inline-flex items-center gap-1.5 px-4 py-2 text-[10px] tracking-[0.2em] uppercase font-medium transition-colors duration-300"
+              className="relative inline-flex items-center gap-1 sm:gap-1.5 px-3 sm:px-6 md:px-8 py-3 text-[11px] tracking-[0.12em] sm:tracking-[0.2em] uppercase font-medium transition-colors duration-300"
               style={{ borderRadius: 9999, color: active ? '#000' : 'rgba(255,255,255,0.6)', zIndex: 1 }}
             >
               {active && (
