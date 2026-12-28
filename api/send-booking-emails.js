@@ -36,11 +36,11 @@ const VEHICLE_LABELS = {
   cadillac_escalade_phx: 'Cadillac Escalade (Arizona)',
   tesla_model_3_phx: 'Tesla Model 3 (Arizona)',
   corvette_c8_phx: 'Corvette C8 (Arizona)',
-  mercedes_s550_phx: 'Mercedes S-550 (Arizona)',
+  mercedes_s550_phx: 'Mercedes S-580 (Arizona)',
   cadillac_escalade_tx: 'Cadillac Escalade (Texas)',
   tesla_model_3_tx: 'Tesla Model 3 (Texas)',
   corvette_c8_tx: 'Corvette C8 (Texas)',
-  mercedes_s550_tx: 'Mercedes S-550 (Texas)',
+  mercedes_s550_tx: 'Mercedes S-580 (Texas)',
 };
 
 function generateRef(id) {

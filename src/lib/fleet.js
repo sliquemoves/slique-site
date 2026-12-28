@@ -41,15 +41,6 @@ export const CHAUFFEUR_VEHICLES = [
     features: ["VIP Lounge Interior", "Noise Insulation", "Ambient Lighting", "Tinted Windows"],
     type: "mercedes_sprinter",
   },
-  {
-    name: "Mercedes Benz Limousine - Black",
-    subtitle: "Executive Class",
-    image: "/slique_limo.png",
-    passengers: "Up to 10",
-    luggage: "10 Large Bags",
-    features: ["VIP Lounge Interior", "Premium Bar", "Ambient Lighting", "Tinted Windows"],
-    type: "mercedes_limo",
-  },
 ];
 
 // ── Rental cities ────────────────────────────────────────────────────────────
@@ -153,13 +144,14 @@ export const DAILY_RENTALS = [
     city: "phx",
   },
   {
-    name: "Mercedes S-550",
-    nameLines: ["Mercedes-Benz", "S-550"],
+    name: "Mercedes S-580",
+    nameLines: ["Mercedes-Benz", "S-580"],
     tagline: "Flagship Luxury Sedan",
     // Photo pending: the card shows a dark placeholder until this file exists.
-    image: "/slique_s550.png",
-    hp: 449, zeroToSixty: "4.8s", topSpeed: "130", drive: "RWD",
+    image: "/slique_s580.png",
+    hp: 496, zeroToSixty: "4.4s", topSpeed: "130", drive: "AWD",
     rate: 399,
+    // Internal booking id, kept from the S-550 so existing bookings still match.
     type: "mercedes_s550_phx",
     body: "sedan", brand: "mercedes",
     inquiryOnly: true,
@@ -201,13 +193,14 @@ export const DAILY_RENTALS = [
     city: "tx",
   },
   {
-    name: "Mercedes S-550",
-    nameLines: ["Mercedes-Benz", "S-550"],
+    name: "Mercedes S-580",
+    nameLines: ["Mercedes-Benz", "S-580"],
     tagline: "Flagship Luxury Sedan",
     // Photo pending: the card shows a dark placeholder until this file exists.
-    image: "/slique_s550.png",
-    hp: 449, zeroToSixty: "4.8s", topSpeed: "130", drive: "RWD",
+    image: "/slique_s580.png",
+    hp: 496, zeroToSixty: "4.4s", topSpeed: "130", drive: "AWD",
     rate: 399,
+    // Internal booking id, kept from the S-550 so existing bookings still match.
     type: "mercedes_s550_tx",
     body: "sedan", brand: "mercedes",
     inquiryOnly: true,
