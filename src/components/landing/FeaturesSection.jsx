@@ -19,10 +19,10 @@ const features = [
   },
   {
     type: "review",
-    name: "Sydney",
-    date: "April 2026",
+    name: "Amber",
+    date: "December 2026",
     rating: 5,
-    text: "Really nice car and excellent service. The best experience I've had in my entire career. Highly recommended."
+    text: "You guys were great I will be booking again !!"
   }
 ];
 
@@ -75,7 +75,6 @@ export default function FeaturesSection() {
           viewport={{ once: true }}
           transition={{ duration: 0.8 }}
         >
-          <p className="text-gray-500 tracking-[0.3em] uppercase text-xs mb-4">Why Choose Us</p>
           <h2 className="text-4xl md:text-5xl font-light text-white tracking-tight">
             THE <span className="font-semibold">DIFFERENCE</span>
           </h2>
