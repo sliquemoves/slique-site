@@ -220,17 +220,9 @@ export default function FleetSection({ showCityFilter = false, includePreviewCit
   return (
     <section id="fleet" ref={sectionRef} className="bg-black pt-0 pb-8 px-0 md:px-6 scroll-mt-20">
       <motion.div style={{ opacity: fleetOpacity }} className="max-w-7xl mx-auto">
-        <motion.div
-          className="text-center mb-8 md:mb-10"
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8 }}
-        >
-          <h2 className="text-3xl md:text-5xl font-light text-white tracking-tight">
-            UNCOMPROMISING <span className="font-semibold">LUXURY</span>
-          </h2>
-        </motion.div>
+        {/* The city toggle leads the section in place of a visible headline;
+            this heading is for screen readers and search engines only. */}
+        <h2 className="sr-only">Our Fleet</h2>
 
         {showCityFilter && (
           <CityToggle cities={cities} value={city} onChange={c => { setCity(c); setFilter(null); }} />
